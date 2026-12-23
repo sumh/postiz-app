@@ -510,6 +510,9 @@ export class PinterestProvider
                 source_type: 'multiple_image_urls',
                 items: mapImages.map((m) => ({
                   url: m.path,
+                  ...(pendingData.settings.link
+                    ? { link: pendingData.settings.link }
+                    : {}),
                 })),
               },
         }),
